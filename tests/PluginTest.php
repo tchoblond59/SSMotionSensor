@@ -11,6 +11,22 @@ use Tchoblond59\SSMotionSensor\Models\SSMotionSensor;
 
 class PluginTest extends TestCase
 {
+    public function testNativeDetectionIsReadOnlyAndCanBeDisabled(): void
+    {
+        $sensor = $this->sensor(\Tchoblond59\SSMotionSensor\SSMotionSensorPlugin::TYPE);
+        $widget = $this->widget($sensor);
+        $device = app(\App\Devices\DeviceRegistry::class)->resolve($sensor);
+        $this->assertNull($device->state()->state['detected']);
+        $this->message(16, '0');
+        $this->assertFalse($device->state()->state['detected']);
+        $this->message(16, '1');
+        $this->assertTrue($device->state()->state['detected']);
+        $this->postJson("/dashboard/$widget->dashboard_id/widget/$widget->id/action", ['action' => 'on'])->assertUnprocessable();
+        $this->get('/widget/ssmotion/infos/'.$widget->id)->assertOk();
+        app(\App\Plugins\PluginManager::class)->discover();
+        $this->get('/widget/ssmotion/infos/'.$widget->id)->assertForbidden();
+    }
+
     public function testAnonymousStatisticsAreProtected(): void
     {
         $this->get('/widget/ssmotion/infos/1')->assertRedirect('/login');
@@ -45,7 +61,7 @@ class PluginTest extends TestCase
     public function testFreeStateEventWorksBeforeFirstDetection(): void
     {
         Event::fake([SSMotionSensorEvent::class]);
-        $sensor = $this->sensor(SSMotionSensor::class);
+        $sensor = $this->sensor(\Tchoblond59\SSMotionSensor\SSMotionSensorPlugin::TYPE);
         $message = new MSMessage(0);
         $message->set(42, 1, 'V_TRIPPED');
         $message->setMessage('0');
