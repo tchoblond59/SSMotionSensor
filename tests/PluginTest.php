@@ -77,7 +77,7 @@ class PluginTest extends TestCase
         $widget = $this->widget($sensor);
         $this->message(16, '1');
         $this->get('/widget/ssmotion/infos/'.$widget->id)->assertStatus(200)->assertViewHas('page',
-            fn ($page) => $page['component'] === 'DeviceSettings' && (int) $page['props']['history'][0]['total'] === 1);
+            fn ($page) => $page['component'] === 'tchoblond59/ssmotionsensor::Settings' && (int) $page['props']['history'][0]['total'] === 1);
         $this->get('/widget/ssmotion/infos/999')->assertStatus(404);
     }
 }

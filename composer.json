@@ -17,11 +17,14 @@
             "providers": [
                 "Tchoblond59\\SSMotionSensor\\SSMotionSensorServiceProvider"
             ]
+        },
+        "larahome": {
+            "frontend": "resources/js/index.ts"
         }
     },
     "require": {
         "php": "^8.4",
-        "larahome/contracts": "^0.2",
+        "larahome/contracts": "^0.3",
         "laravel/framework": "^13.0"
     },
     "type": "library",

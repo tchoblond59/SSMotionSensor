@@ -25,7 +25,7 @@ final class SSMotionSensorPlugin implements ProvidesWidgets, ProvidesSettings, P
 
     public function widgets(): array
     {
-        return [new WidgetDefinition('motion', 'Présence', 'presence')];
+        return [new WidgetDefinition('motion', 'Présence', 'presence', stateKey: 'detected')];
     }
 
     public function settingsRoutes(): array

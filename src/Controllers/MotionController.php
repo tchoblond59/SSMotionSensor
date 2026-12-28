@@ -21,7 +21,7 @@ final class MotionController extends Controller
         abort_unless($devices->supports($sensor->device_type)
             && $devices->type($sensor->device_type) === SSMotionSensorPlugin::TYPE, 404);
 
-        return Inertia::render('DeviceSettings', [
+        return Inertia::render('tchoblond59/ssmotionsensor::Settings', [
             'kind' => 'motion',
             'widget' => $widget->only('id', 'sensor_id', 'name', 'dashboard_id'),
             'history' => Message::where('node_address', $sensor->node_address)
