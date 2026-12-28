@@ -24,9 +24,10 @@ class PluginTest extends TestCase
         $this->assertSame(-1, $motion->getState());
         $this->assertSame(-1, $motion->getBatteryLevel());
         $this->assertNull($motion->getLastBusy());
-        $html = $motion->getWidget($widget)->render();
-        $this->assertStringContainsString('Etat inconnu', $html);
-        $this->assertStringContainsString('Aucune détection', $html);
+        $this->get('/dashboard/show/'.$widget->dashboard_id)
+            ->assertOk()->assertViewHas('page', fn ($page) =>
+                $page['props']['widgets'][0]['kind'] === 'motion'
+                && $page['props']['widgets'][0]['value'] === null);
     }
 
     public function testPresentationDoesNotCountAsMovementAndBatteryIsReadAtNodeLevel(): void
@@ -59,7 +60,8 @@ class PluginTest extends TestCase
         $sensor = $this->sensor(SSMotionSensor::class);
         $widget = $this->widget($sensor);
         $this->message(16, '1');
-        $this->get('/widget/ssmotion/infos/'.$widget->id)->assertStatus(200)->assertSee('1 personnes');
+        $this->get('/widget/ssmotion/infos/'.$widget->id)->assertStatus(200)->assertViewHas('page',
+            fn ($page) => $page['component'] === 'DeviceSettings' && (int) $page['props']['history'][0]['total'] === 1);
         $this->get('/widget/ssmotion/infos/999')->assertStatus(404);
     }
 }
