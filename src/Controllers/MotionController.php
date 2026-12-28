@@ -18,8 +18,8 @@ final class MotionController extends Controller
         $this->authorize('show', $widget->dashboard);
         abort_unless(Plugin::isEnabled(SSMotionSensorPlugin::ID), 403);
         $sensor = $widget->sensor;
-        abort_unless($devices->supports($sensor->classname)
-            && $devices->type($sensor->classname) === SSMotionSensorPlugin::TYPE, 404);
+        abort_unless($devices->supports($sensor->device_type)
+            && $devices->type($sensor->device_type) === SSMotionSensorPlugin::TYPE, 404);
 
         return Inertia::render('DeviceSettings', [
             'kind' => 'motion',

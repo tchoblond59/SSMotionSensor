@@ -20,7 +20,7 @@ class SSMotionSensorEventListener
 
         $sensor = SSMotionSensor::where('node_address', $message->getNodeId())
             ->where('sensor_address', $message->getChildId())
-            ->whereIn('classname', [SSMotionSensorPlugin::TYPE, SSMotionSensor::class, '\\'.SSMotionSensor::class])
+            ->where('device_type', SSMotionSensorPlugin::TYPE)
             ->first();
         if ($sensor) {
             $last = $sensor->getLastBusy()?->created_at?->diffForHumans() ?? 'Aucune détection';

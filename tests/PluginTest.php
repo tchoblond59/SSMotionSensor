@@ -34,7 +34,7 @@ class PluginTest extends TestCase
 
     public function testWidgetWithoutHistoryShowsUnknownState(): void
     {
-        $sensor = $this->sensor(SSMotionSensor::class);
+        $sensor = $this->sensor(\Tchoblond59\SSMotionSensor\SSMotionSensorPlugin::TYPE);
         $widget = $this->widget($sensor);
         $motion = SSMotionSensor::findOrFail($sensor->id);
         $this->assertSame(-1, $motion->getState());
@@ -48,7 +48,7 @@ class PluginTest extends TestCase
 
     public function testPresentationDoesNotCountAsMovementAndBatteryIsReadAtNodeLevel(): void
     {
-        $sensor = $this->sensor(SSMotionSensor::class);
+        $sensor = $this->sensor(\Tchoblond59\SSMotionSensor\SSMotionSensorPlugin::TYPE);
         $this->message(16, '1', 0);
         $this->message(16, '1', 1, 2);
         $this->message(0, '85', 3, 255);
@@ -73,7 +73,7 @@ class PluginTest extends TestCase
 
     public function testDailyStatisticsPageLoadsAndMissingWidgetReturns404(): void
     {
-        $sensor = $this->sensor(SSMotionSensor::class);
+        $sensor = $this->sensor(\Tchoblond59\SSMotionSensor\SSMotionSensorPlugin::TYPE);
         $widget = $this->widget($sensor);
         $this->message(16, '1');
         $this->get('/widget/ssmotion/infos/'.$widget->id)->assertStatus(200)->assertViewHas('page',

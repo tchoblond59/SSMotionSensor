@@ -4,11 +4,11 @@ namespace Tchoblond59\SSMotionSensor;
 
 use LaraHome\Contracts\Data\PluginDefinition;
 use LaraHome\Contracts\Data\WidgetDefinition;
-use LaraHome\Contracts\Plugins\HasDeviceAliases;
+use LaraHome\Contracts\Plugins\ProvidesSettings;
+use LaraHome\Contracts\Plugins\ProvidesMessageHandlers;
 use LaraHome\Contracts\Widgets\ProvidesWidgets;
-use Tchoblond59\SSMotionSensor\Models\SSMotionSensor;
 
-final class SSMotionSensorPlugin implements ProvidesWidgets, HasDeviceAliases
+final class SSMotionSensorPlugin implements ProvidesWidgets, ProvidesSettings, ProvidesMessageHandlers
 {
     public const ID = 'tchoblond59/ssmotionsensor';
     public const TYPE = self::ID.':motion';
@@ -23,13 +23,18 @@ final class SSMotionSensorPlugin implements ProvidesWidgets, HasDeviceAliases
         return ['motion' => MotionSensor::class];
     }
 
-    public function deviceAliases(): array
-    {
-        return [SSMotionSensor::class => 'motion'];
-    }
-
     public function widgets(): array
     {
         return [new WidgetDefinition('motion', 'Présence', 'presence')];
+    }
+
+    public function settingsRoutes(): array
+    {
+        return ['motion' => 'settings.'.self::TYPE];
+    }
+
+    public function messageHandlers(): array
+    {
+        return [EventListener\SSMotionSensorEventListener::class];
     }
 }

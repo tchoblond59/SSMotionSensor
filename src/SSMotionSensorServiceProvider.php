@@ -3,7 +3,6 @@
 namespace Tchoblond59\SSMotionSensor;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Event;
 
 class SSMotionSensorServiceProvider extends ServiceProvider
 {
@@ -16,7 +15,6 @@ class SSMotionSensorServiceProvider extends ServiceProvider
     {
         $this->loadRoutesFrom(__DIR__.'/routes.php');
 
-        Event::listen('App\Events\MSMessageEvent', '\Tchoblond59\SSMotionSensor\EventListener\SSMotionSensorEventListener');
     }
 
     public function register(): void
