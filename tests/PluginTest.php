@@ -80,4 +80,14 @@ class PluginTest extends TestCase
             fn ($page) => $page['component'] === 'tchoblond59/ssmotionsensor::Settings' && (int) $page['props']['history'][0]['total'] === 1);
         $this->get('/widget/ssmotion/infos/999')->assertStatus(404);
     }
+
+    public function testFrameDescriptionRequiresASetMessage(): void
+    {
+        $plugin = new \Tchoblond59\SSMotionSensor\SSMotionSensorPlugin();
+        $frame = fn (int $command) => new \LaraHome\Contracts\Messages\MessageFrame(
+            1, 2, $command, 16, 0, '1', $plugin::TYPE
+        );
+        self::assertSame('Mouvement détecté', $plugin->describeMessage($frame(1))?->title);
+        self::assertNull($plugin->describeMessage($frame(2)));
+    }
 }
